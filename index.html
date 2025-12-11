@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filipino Electrician Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            margin: 1%;
+            padding-bottom: 80px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            padding: 12px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 1%;
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.3);
+        }
+        
+        h1 {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1a1a2e;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 1%;
+            margin-bottom: 1%;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+        
+        .tab {
+            flex: 1;
+            min-width: 80px;
+            padding: 10px;
+            background: #0f3460;
+            border: none;
+            color: #fff;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: #1a1a2e;
+            font-weight: bold;
+        }
+        
+        .content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        
+        .content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .card {
+            background: rgba(15, 52, 96, 0.6);
+            border-left: 4px solid #f39c12;
+            padding: 12px;
+            margin-bottom: 1%;
+            border-radius: 6px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .card h3 {
+            color: #f39c12;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        
+        .card p, .card li {
+            font-size: 12px;
+            line-height: 1.6;
+            color: #e0e0e0;
+        }
+        
+        .card ul {
+            margin-left: 15px;
+            margin-top: 5px;
+        }
+        
+        .wire-color {
+            display: inline-block;
+            width: 15px;
+            height: 15px;
+            border-radius: 3px;
+            margin-right: 5px;
+            vertical-align: middle;
+            border: 1px solid #fff;
+        }
+        
+        .formula-box {
+            background: rgba(243, 156, 18, 0.1);
+            border: 2px solid #f39c12;
+            padding: 10px;
+            border-radius: 6px;
+            margin: 8px 0;
+            font-family: monospace;
+            font-size: 13px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 8px 0;
+            font-size: 11px;
+        }
+        
+        th, td {
+            border: 1px solid #f39c12;
+            padding: 8px;
+            text-align: left;
+        }
+        
+        th {
+            background: rgba(243, 156, 18, 0.3);
+            color: #f39c12;
+        }
+        
+        .warning {
+            background: rgba(231, 76, 60, 0.2);
+            border-left: 4px solid #e74c3c;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        
+        .tip {
+            background: rgba(46, 204, 113, 0.2);
+            border-left: 4px solid #2ecc71;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        
+        .accordion {
+            background: rgba(15, 52, 96, 0.6);
+            border-radius: 6px;
+            margin-bottom: 1%;
+            overflow: hidden;
+        }
+        
+        .accordion-header {
+            background: #0f3460;
+            padding: 12px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid #f39c12;
+        }
+        
+        .accordion-header h3 {
+            font-size: 13px;
+            color: #f39c12;
+        }
+        
+        .accordion-icon {
+            font-size: 16px;
+            transition: transform 0.3s;
+        }
+        
+        .accordion-header.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+        
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0 12px;
+        }
+        
+        .accordion-content.active {
+            max-height: 2000px;
+            padding: 12px;
+        }
+        
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%);
+            padding: 10px;
+            text-align: center;
+            font-size: 10px;
+            border-top: 2px solid #f39c12;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>⚡ Filipino Electrician Guide</h1>
+    </header>
+    
+    <div class="tabs">
+        <button class="tab active" onclick="showTab('basics')">Basics</button>
+        <button class="tab" onclick="showTab('wiring')">Wiring</button>
+        <button class="tab" onclick="showTab('formulas')">Formulas</button>
+        <button class="tab" onclick="showTab('safety')">Safety</button>
+        <button class="tab" onclick="showTab('tools')">Tools</button>
+        <button class="tab" onclick="showTab('pec')">PEC</button>
+        <button class="tab" onclick="showTab('tips')">Tips</button>
+        <button class="tab" onclick="showTab('troubleshoot')">Troubleshoot</button>
+        <button class="tab" onclick="showTab('projects')">Projects</button>
+        <button class="tab" onclick="showTab('advanced')">Advanced</button>
+    </div>
+    
+    <div id="basics" class="content active">
+        <div class="card">
+            <h3>Voltage Standards (Philippines)</h3>
+            <p><strong>Residential:</strong> 230V, 60Hz single-phase</p>
+            <p><strong>Commercial/Industrial:</strong> 230V/400V, 60Hz three-phase</p>
+        </div>
+        
+        <div class="card">
+            <h3>Wire Color Coding (PEC)</h3>
+            <p><span class="wire-color" style="background:#000"></span><strong>Black/Blue:</strong> Phase/Live</p>
+            <p><span class="wire-color" style="background:#fff"></span><strong>White:</strong> Neutral</p>
+            <p><span class="wire-color" style="background:#0f0"></span><strong>Green/Green-Yellow:</strong> Ground</p>
+            <p><span class="wire-color" style="background:#f00"></span><strong>Red:</strong> Secondary Phase</p>
+        </div>
+        
+        <div class="accordion">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3>Common Wire Sizes (mm² & AWG)</h3>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <table>
+                    <tr><th>mm²</th><th>AWG</th><th>Max Current</th><th>Typical Use</th></tr>
+                    <tr><td>2.0</td><td>14</td><td>15A</td><td>Lighting</td></tr>
+                    <tr><td>3.5</td><td>12</td><td>20A</td><td>Outlets</td></tr>
+                    <tr><td>5.5</td><td>10</td><td>30A</td><td>Aircon, Water Heater</td></tr>
+                    <tr><td>8.0</td><td>8</td><td>40A</td><td>Heavy Appliances</td></tr>
+                    <tr><td>14</td><td>6</td><td>55A</td><td>Main Service</td></tr>
+                </table>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>Circuit Breaker Types</h3>
+            <p><strong>MCB (Miniature Circuit Breaker):</strong> Protects against overload & short circuit</p>
+            <p><strong>RCCB (Residual Current CB):</strong> Protects against electric shock (30mA)</p>
+            <p><strong>RCBO:</strong> Combines MCB + RCCB functions</p>
+        </div>
+        
+        <div class="accordion">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3>Load Calculations Guide</h3>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <p><strong>Typical Appliance Loads (Philippines):</strong></p>
+                <table>
+                    <tr><th>Appliance</th><th>Power (W)</th><th>Circuit</th></tr>
+                    <tr><td>Lighting (per room)</td><td>100-200</td><td>15A</td></tr>
+                    <tr><td>Electric fan</td><td>60-80</td><td>15A</td></tr>
+                    <tr><td>TV (LED)</td><td>80-150</td><td>15A</td></tr>
+                    <tr><td>Refrigerator</td><td>150-300</td><td>20A</td></tr>
+                    <tr><td>Rice cooker</td><td>400-700</td><td>20A</td></tr>
+                    <tr><td>Aircon 0.5HP</td><td>746</td><td>20A</td></tr>
+                    <tr><td>Aircon 1.0HP</td><td>1,492</td><td>20A</td></tr>
+                    <tr><td>Aircon 1.5HP</td><td>2,238</td><td>30A</td></tr>
+                    <tr><td>Water heater</td><td>2,500</td><td>30A</td></tr>
+                    <tr><td>Microwave</td><td>800-1,200</td><td>20A</td></tr>
+                    <tr><td>Washing machine</td><td>500-1,000</td><td>20A</td></tr>
+                </table>
+                <div class="tip">Add 20-25% safety margin to total load</div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>Electrical Symbols (Common)</h3>
+            <p>⊗ - Ceiling light outlet</p>
+            <p>⊕ - Wall light outlet</p>
+            <p>S - Single pole switch</p>
+            <p>S3 - Three-way switch</p>
+            <p>⊔ - Duplex convenience outlet</p>
+            <p>⏚ - Ground connection</p>
+            <p>CB - Circuit breaker</p>
+        </div>
+        
+        <div class="accordion">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3>Understanding Your Electric Meter</h3>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <p><strong>Analog Meter Reading:</strong></p>
+                <ul>
+                    <li>Read dials from right to left</li>
+                    <li>If pointer is between numbers, use lower number</li>
+                    <li>If pointer is on a number, check next dial to right</li>
+                    <li>Record 4 or 5 digits depending on meter</li>
+                </ul>
+                <p><strong>Digital Meter:</strong></p>
+                <ul>
+                    <li>Press button to cycle through displays</li>
+                    <li>Look for kWh reading</li>
+                    <li>Some show instantaneous power (kW)</li>
+                </ul>
+                <p><strong>Calculating Usage:</strong></p>
+                <div class="formula-box">
+Current Reading - Previous Reading = kWh Used<br>
+kWh × Rate = Bill Amount<br>
+<br>
+Example:<br>
+5,432 - 5,132 = 300 kWh<br>
+300 kWh × ₱11.50 = ₱3,450
+                </div>
+                <div class="tip">Check meter reading matches your bill to detect errors!</div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>Breaker Size Selection Guide</h3>
+            <table>
+                <tr><th>Load Type</th><th>Wire Size</th><th>Breaker</th></tr>
+                <tr><td>General Lighting</td><td>2.0mm²</td><td>15A</td></tr>
+                <tr><td>Convenience Outlets</td><td>3.5mm²</td><td>20A</td></tr>
+                <tr><td>Window Aircon 0.75HP</td><td>3.5mm²</td><td>20A</td></tr>
+                <tr><td>Window Aircon 1.0HP</td><td>3.5mm²</td><td>20A</td></tr>
+                <tr><td>Window Aircon 1.5HP</td><td>5.5mm²</td><td>30A</td></tr>
+                <tr><td>Split Aircon 2.0HP</td><td>5.5mm²</td><td>30A</td></tr>
+                <tr><td>Water Heater</td><td>5.5mm²</td><td>30A</td></tr>
+                <tr><td>Electric Range</td><td>8.0mm²</td><td>40A</td></tr>
+            </table>
+        </div>
+    </div>
+    
+    <div id="wiring" class="content">
+        <div class="accordion">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3>Single-Phase Wiring</h3>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <p><strong>Connection:</strong> Live → Load → Neutral</p>
+                <ul>
+                    <li>Always use proper wire size for load</li>
+                    <li>Install circuit breaker on live wire</li>
+                    <li>Ground all metal parts</li>
+                    <li>Use junction boxes for connections</li>
+                </ul>
+                <div class="tip">💡 Tip: Label all wires at both ends for easy troubleshooting</div>
+            </div>
+        </div>
+        
+        <div class="accordion">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3>Three-Phase Wiring</h3>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <p><strong>Delta (Δ) Configuration:</strong> For balanced loads</p>
+                <p><strong>Star/Wye (Y) Configuration:</strong> Provides neutral point</p>
+                <ul>
+                    <li>Phase voltage: 230V</li>
+                    <li>Line voltage: 400V</li>
+                    <li>Always balance loads across phases</li>
+                    <li>Check phase rotation before motor connection</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>Conduit Sizing</h3>
+            <p><strong>PVC Conduit:</strong> Must not exceed 40% fill ratio</p>
+            <p><strong>Example:</strong> 20mm conduit can fit 3-4 pcs of 2.0mm² wires</p>
+            <div class="tip">Use larger conduits for future expansion</div>
+        </div>
+        
+        <div class="card">
+            <h3>Outlet & Switch Installation</h3>
+            <p><strong>Standard Heights (from floor):</strong></p>
+            <ul>
+                <li>Wall outlets: 300-450mm</li>
+                <li>Switches: 1,200-1,400mm</li>
+                <li>Kitchen counters: 1,000-1,100mm</li>
+            </ul>
+        </div>
+        
+        <div class="accordion">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3>Step-by-Step: Installing Convenience Outlet</h3>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <p><strong>Materials Needed:</strong></p>
+                <ul>
+                    <li>Utility box (2-gang standard)</li>
+                    <li>Duplex outlet (grounded type)</li>
+                    <li>3.5mm² wire (black, white, green)</li>
+                    <li>Wire connectors</li>
+                    <li>20A circuit breaker</li>
+                </ul>
+                <p><strong>Steps:</strong></p>
+                <p>1. Turn off main breaker and test</p>
+                <p>2. Mount utility box at 300-450mm height</p>
+                <p>3. Run 3.5mm² wires from panel to box</p>
+                <p>4. Strip wire ends 10-12mm</p>
+                <p>5. Connect black wire to brass terminal (hot)</p>
+                <p>6. Connect white wire to silver terminal (neutral)</p>
+                <p>7. Connect green wire to ground screw</p>
+                <p>8. Secure outlet to box with screws</p>
+                <p>9. Install cover plate</p>
+                <p>10. Connect breaker at panel (hot side only)</p>
+                <p>11. Test with voltage tester before energizing</p>
+                <p>12. Turn on breaker and test outlet</p>
+                <div class="warning">Double-check all connections are tight!</div>
+            </div>
+        </div>
+        
+        <div class="accordion">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3>Step-by-Step: Installing Single-Pole Switch</h3>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <p><strong>Materials Needed:</strong></p>
+                <ul>
+                    <li>Utility box</li>
+                    <li>Single-pole switch</li>
+                    <li>2.0mm² wire (2-wire with ground)</li>
+                    <li>Light fixture</li>
+                    <li>15A circuit breaker</li>
+                </ul>
+                <p><strong>Steps:</strong></p>
+                <p>1. Turn off power at main breaker</p>
+                <p>2. Mount switch box at 1,200-1,400mm height</p>
+                <p>3. Mount light fixture box on ceiling</p>
+                <p>4. Run wire from panel to switch box</p>
+                <p>5. Run wire from switch box to light fixture</p>
+                <p>6. At switch box: Connect black from panel to switch terminal</p>
+                <p>7. Connect black going to light to other switch terminal</p>
+                <p>8. Connect all white wires together with wire nut</p>
+                <p>9. Connect all ground wires to box and switch</p>
+                <p>10. At light fixture: Connect black to black, white to white</p>
+                <p>11. Connect ground to fixture ground</p>
+                <p>12. Secure switch and install cover plate</p>
+                <p>13. Install light bulb and fixture cover</p>
+                <p>14. Connect breaker and test</p>
+                <div class="tip">Switch only breaks the hot (black) wire, never neutral!</div>
+            </div>
+        </div>
+        
+        <div class="accordion">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3>Step-by-Step: Installing 3-Way Switch</h3>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <p><strong>For controlling 1 light from 2 locations</strong></p>
+                <p><strong>Materials:</strong> 2 three-way switches, 2.0mm² 3-wire cable</p>
+                <p><strong>Steps:</strong></p>
+                <p>1. Turn off power</p>
+                <p>2. Install both switch boxes</p>
+                <p>3. Run 2-wire from panel to first switch</p>
+                <p>4. Run 3-wire between the two switches</p>
+                <p>5. Run 2-wire from second switch to light</p>
+                <p>6. First switch: Connect hot from panel to common (dark screw)</p>
+                <p>7. Connect travelers (red & black of 3-wire) to brass screws</p>
+                <p>8. Second switch: Connect common to light hot wire</p>
+                <p>9. Connect travelers to brass screws</p>
+                <p>10. Connect all neutrals together</p>
+                <p>11. Connect all grounds</p>
+                <p>12. Test both switch positions</p>
+                <div class="tip">Label wires: C=Common, T1=Traveler 1, T2=Traveler 2</div>
+            </div>
+        </div>
+        
+        <div class="accordion">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3>Step-by-Step: Installing Aircon Dedicated Line</h3>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <p><strong>For 1.5HP Window Type (example)</strong></p>
+                <p><strong>Materials:</strong></p>
+                <ul>
+                    <li>5.5mm² wire (3-wire with ground)</li>
+                    <li>30A circuit breaker (2-pole for 230V)</li>
+                    <li>20mm PVC conduit</li>
+                    <li>Aircon outlet (heavy duty)</li>
+                </ul>
+                <p><strong>Steps:</strong></p>
+                <p>1. Calculate: 1.5HP = 2,238W ÷ 230V = 9.7A (use 30A for safety)</p>
+                <p>2. Turn off main power</p>
+                <p>3. Install 2-pole 30A breaker in panel</p>
+                <p>4. Run 5.5mm² in conduit from panel to outlet location</p>
+                <p>5. Mount heavy-duty outlet box near aircon</p>
+                <p>6. Connect black wire to breaker hot terminal</p>
+                <p>7. Connect white wire to neutral bus bar</p>
+                <p>8. Connect green wire to ground bus bar</p>
+                <p>9. At outlet: Connect black to hot, white to neutral, green to ground</p>
+                <p>10. Secure outlet and install cover</p>
+                <p>11. Label breaker "AIRCON BEDROOM 1.5HP"</p>
+                <p>12. Test voltage before plugging aircon</p>
+                <p>13. Plug in aircon and test operation</p>
+                <div class="warning">Never run aircon and other loads on same circuit!</div>
+                <div class="tip">Use separate dedicated line for each aircon unit</div>
+            </div>
+        </div>
+        
+        <div class="accordion">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3>Step-by-Step: Installing GFCI Outlet</h3>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <p><strong>For bathroom/kitchen protection</strong></p>
+                <p><strong>Materials:</strong></p>
+                <ul>
+                    <li>GFCI outlet (30mA trip)</li>
+                    <li>Utility box (weatherproof if outdoor)</li>
+                    <li>3.5mm² wire with ground</li>
+                    <li>20A circuit breaker</li>
+                </ul>
+                <p><strong>Steps:</strong></p>
+                <p>1. Turn off power at breaker</p>
+                <p>2. Mount utility box in location</p>
+                <p>3. Run wire from panel to box</p>
+                <p>4. Identify LINE and LOAD terminals on GFCI</p>
+                <p>5. Connect incoming hot (black) to LINE brass screw</p>
+                <p>6. Connect incoming neutral (white) to LINE silver screw</p>
+                <p>7. If protecting downstream outlets, connect to LOAD terminals</p>
+                <p>8. Connect ground wire to green screw</p>
+                <p>9. Carefully push GFCI into box</p>
+                <p>10. Secure with mounting screws</p>
+                <p>11. Install cover plate</p>
+                <p>12. Turn on breaker</p>
+                <p>13. Press TEST button - should trip immediately</p>
+                <p>14. Press RESET button - should click and reset</p>
+                <div class="warning">LINE and LOAD must not be reversed or GFCI won't work!</div>
+                <div class="tip">Test GFCI monthly by pressing TEST button</div>
+            </div>
+        </div>
+        
+        <div class="accordion">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3>Step-by-Step: Installing Ceiling Fan with Light</h3>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <p><strong>Materials:</strong></p>
+                <ul>
+                    <li>Ceiling fan with light kit</li>
+                    <li>Fan-rated ceiling box</li>
+                    <li>2.0mm² 3-wire cable (if separate switches)</li>
+                    <li>Two single-pole switches or one dual switch</li>
+                    <li>15A circuit breaker</li>
+                </ul>
+                <p><strong>Steps:</strong></p>
+                <p>1. Turn off power at breaker</p>
+                <p>2. Install fan-rated ceiling box (must support 25kg minimum)</p>
+                <p>3. Secure box to ceiling joist or use fan brace</p>
+                <p>4. Run 3-wire cable from switch box to ceiling box</p>
+                <p>5. At switch box: Black = fan, Red = light, White = neutral</p>
+                <p>6. Connect incoming hot to both switch terminals</p>
+                <p>7. Connect black wire to fan switch output</p>
+                <p>8. Connect red wire to light switch output</p>
+                <p>9. At ceiling: Connect fan black to black wire</p>
+                <p>10. Connect light blue to red wire</p>
+                <p>11. Connect all white wires together</p>
+                <p>12. Connect all ground wires together and to fan ground</p>
+                <p>13. Secure fan mounting bracket to ceiling box</p>
+                <p>14. Hang fan motor on bracket</p>
+                <p>15. Attach fan blades</p>
+                <p>16. Install light kit</p>
+                <p>17. Turn on breaker and test both switches</p>
+                <div class="warning">Must use fan-rated box - regular boxes can't support fan weight!</div>
+                <div class="tip">Use fan brace for more secure installation in hollow ceilings</div>
+            </div>
+        </div>
+        
+        <div class="accordion">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3>Step-by-Step: Replacing Circuit Breaker</h3>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <p><strong>When to replace:</strong> Breaker won't reset, feels hot, trips frequently</p>
+                <p><strong>Materials:</strong> Same amp/type breaker as original</p>
+                <p><strong>Steps:</strong></p>
+                <p>1. ⚠️ DANGER: Turn off MAIN breaker first!</p>
+                <p>2. Verify no power with voltage tester</p>
+                <p>3. Remove panel cover (save screws)</p>
+                <p>4. Take photo of wire connections</p>
+                <p>5. Loosen terminal screw on old breaker</p>
+                <p>6. Remove wire from breaker (be careful not to touch bus bar)</p>
+                <p>7. Pull breaker straight out from bus bar clip</p>
+                <p>8. Insert new breaker into bus bar clip (push firmly)</p>
+                <p>9. Insert wire into terminal and tighten screw firmly</p>
+                <p>10. Tug wire gently to verify secure connection</p>
+                <p>11. Verify breaker sits flush in panel</p>
+                <p>12. Replace panel cover</p>
+                <p>13. Turn on main breaker</p>
+                <p>14. Turn on new breaker and test circuit</p>
+                <div class="warning">ONLY do this if you're qualified! Main breaker doesn't de-energize bus bars!</div>
+                <div class="tip">Buy exact same brand/type breaker - mixing brands can be dangerous</div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="formulas" class="content">
+        <div class="card">
+            <h3>Ohm's Law</h3>
+            <div class="formula-box">
+                V = I × R<br>
+                I = V ÷ R<br>
+                R = V ÷ I
+            </div>
+            <p>V = Voltage (Volts), I = Current (Amperes), R = Resistance (Ohms)</p>
+        </div>
+        
+        <div class="card">
+            <h3>Power Calculations</h3>
+            <div class="formula-box">
+                P = V × I<br>
+                P = I² × R<br>
+                P = V² ÷ R
+            </div>
+            <p>P = Power (Watts)</p>
+            <p><strong>Example:</strong> 230V × 10A = 2,300W (2.3kW)</p>
+        </div>
+        
+        <div class="accordion">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3>Three-Phase Power</h3>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="formula-box">
+                    P = √3 × V × I × PF<br>
+                    P = 1.732 × V × I × PF
+                </div>
+                <p>PF = Power Factor (typically 0.8-0.95)</p>
+                <p><strong>Example:</strong> 1.732 × 400V × 20A × 0.9 = 12.47kW</p>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>Voltage Drop Calculation</h3>
+            <div class="formula-box">
+                VD = (2 × L × I × R) ÷ 1000
+            </div>
+            <p>VD = Voltage Drop, L = Length (m), R = Resistance (Ω/km)</p>
+            <div class="warning">⚠️ Maximum voltage drop: 3% for branch circuits</div>
+        </div>
+        
+        <div class="card">
+            <h3>Current Calculation</h3>
+            <div class="formula-box">
+                I = P ÷ V<br>
+                I = kW × 1000 ÷ V
+            </div>
+            <p><strong>Example:</strong> 2.3kW ÷ 230V = 10A</p>
+        </div>
+        
+        <div class="card">
+            <h3>Wire Resistance (Copper)</h3>
+            <table>
+                <tr><th>Wire Size</th><th>Resistance (Ω/km)</th></tr>
+                <tr><td>2.0 mm²</td><td>8.91</td></tr>
+                <tr><td>3.5 mm²</td><td>5.09</td></tr>
+                <tr><td>5.5 mm²</td><td>3.24</td></tr>
+                <tr><td>8.0 mm²</td><td>2.24</td></tr>
+            </table>
+        </div>
+        
+        <div class="accordion">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3>Practical Voltage Drop Examples</h3>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <p><strong>Example 1: Lighting Circuit</strong></p>
+                <p>Distance: 20m, Load: 5A, Wire: 2.0mm²</p>
+                <div class="formula-box">
+VD = (2 × 20 × 5 × 8.91) ÷ 1000<br>
+VD = 1,782 ÷ 1000 = 1.78V<br>
+% Drop = (1.78 ÷ 230) × 100 = 0.77%<br>
+✓ OK (under 3% limit)
+                </div>
+                
+                <p><strong>Example 2: Aircon Line</strong></p>
+                <p>Distance: 30m, Load: 10A, Wire: 3.5mm²</p>
+                <div class="formula-box">
+VD = (2 × 30 × 10 × 5.09) ÷ 1000<br>
+VD = 3,054 ÷ 1000 = 3.05V<br>
+% Drop = (3.05 ÷ 230) × 100 = 1.33%<br>
+✓ OK (under 3% limit)
+                </div>
+                <div class="tip">If voltage drop exceeds 3%, use larger wire size!</div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>Service Entrance Calculation</h3>
+            <p><strong>Sample House Load:</strong></p>
+            <div class="formula-box">
+Lighting: 2,000W<br>
+Outlets: 3,000W<br>
+Aircon (2 units): 4,000W<br>
+Appliances: 3,000W<br>
+Total: 12,000W<br>
+<br>
+I = 12,000W ÷ 230V = 52.17A<br>
+Use 60A service entrance
+            </div>
+        </div>
+    </div>
+    
+    <div id="safety" class="content">
+        <div class="warning">
+            <strong>⚠️ DANGER: ALWAYS DE-ENERGIZE BEFORE WORK</strong><br>
+            Turn off power at main breaker and use lockout/tagout procedures
+        </div>
+        
+        <div class="card">
+            <h3>Personal Protective Equipment (PPE)</h3>
+            <ul>
+                <li>✓ Insulated gloves (Class 0 minimum)</li>
+                <li>✓ Safety shoes with electrical protection</li>
+                <li>✓ Safety glasses/goggles</li>
+                <li>✓ Hard hat for overhead work</li>
+                <li>✓ Insulated tools</li>
+            </ul>
+        </div>
+        
+        <div class="accordion">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3>Testing Procedures</h3>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <p><strong>Before working on circuits:</strong></p>
+                <ul>
+                    <li>1. Turn off circuit breaker</li>
+                    <li>2. Test with voltage tester</li>
+                    <li>3. Verify tester on known live circuit</li>
+                    <li>4. Test circuit again to confirm</li>
+                    <li>5. Apply lockout/tagout if required</li>
+                </ul>
+                <div class="tip">Never trust circuit breaker labels alone!</div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>Grounding Requirements</h3>
+            <ul>
+                <li>All metal enclosures must be grounded</li>
+                <li>Ground rod: minimum 2.4m length, 16mm diameter</li>
+                <li>Ground resistance: maximum 25Ω</li>
+                <li>Use green/yellow wire for grounding</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>Emergency Response</h3>
+            <p><strong>Electric Shock:</strong></p>
+            <ul>
+                <li>1. Cut power immediately if safe</li>
+                <li>2. Do NOT touch victim while energized</li>
+                <li>3. Call emergency services (911)</li>
+                <li>4. Start CPR if trained and necessary</li>
+            </ul>
+            <p><strong>Electrical Fire:</strong></p>
+            <ul>
+                <li>1. De-energize if possible</li>
+                <li>2. Use Class C fire extinguisher</li>
+                <li>3. NEVER use water on electrical fires</li>
+            </ul>
+        </div>
+        
+        <div class="accordion">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3>Arc Flash Safety</h3>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <p><strong>What is Arc Flash?</strong></p>
+                <p>Explosive release of energy from electrical fault - can reach 35,000°F!</p>
+                
+                <p><strong>Arc Flash Boundaries:</strong></p>
+                <ul>
+                    <li><strong>Limited approach:</strong> 1m (unrestricted for qualified persons)</li>
+                    <li><strong>Restricted approach:</strong> 0.3m (need PPE)</li>
+                    <li><strong>Prohibited approach:</strong> 0.1m (same as live work)</li>
+                    <li><strong>Flash protection boundary:</strong> Distance where 2nd degree burns occur</li>
+                </ul>
+                
+                <p><strong>Arc-Rated PPE Required:</strong></p>
+                <ul>
+                    <li>Arc-rated clothing (minimum 8 cal/cm²)</li>
+                    <li>Arc-rated face shield</li>
+                    <li>Arc-rated gloves (over insulating gloves)</li>
+                    <li>Safety glasses with side shields</li>
+                    <li>Hearing protection</li>
+                    <li>Leather work boots</li>
+                </ul>
+                
+                <p><strong>High Risk Tasks:</strong></p>
+                <ul>
+                    <li>Opening/closing breakers under load</li>
+                    <li>Working on energized panels</li>
+                    <li>Removing panel covers while energized</li>
+                    <li>Testing voltage on bare conductors</li>
+                </ul>
+                
+                <div class="warning">Arc flash can kill instantly - always de-energize when possible!</div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>Lockout/Tagout (LOTO) Procedure</h3>
+            <p><strong>Critical for safety - NEVER skip!</strong></p>
+            <ul>
+                <li>1. Notify all affected personnel</li>
+                <li>2. Shut down equipment properly</li>
+                <li>3. Isolate energy source (open breaker)</li>
+                <li>4. Apply lockout device with your personal lock</li>
+                <li>5. Attach danger tag with your name and date</li>
+                <li>6. Release stored energy (capacitors, springs)</li>
+                <li>7. Verify isolation with voltage tester</li>
+                <li>8. Test on known live circuit to verify tester works</li>
+                <li>9. Test again to confirm de-energized</li>
+                <li>10. Only YOU can remove YOUR lock</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div id="tools" class="content">
+        <div class="card">
+            <h3>Essential Hand Tools</h3>
+            <ul>
+                <li>Lineman's pliers (9")</li>
+                <li>Long nose pliers (6")</li>
+                <li>Wire stripper/cutter</li>
+                <li>Screwdrivers (flat & Phillips, insulated)</li>
+                <li>Diagonal cutters</li>
+                <li>Knife/cable stripper</li>
+                <li>Measuring tape</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>Testing Equipment</h3>
+            <ul>
+                <li><strong>Multimeter:</strong> Voltage, current, resistance, continuity</li>
+                <li><strong>Voltage Tester:</strong> Quick live wire detection</li>
+                <li><strong>Clamp Meter:</strong> Measure current without breaking circuit</li>
+                <li><strong>Megger:</strong> Insulation resistance testing</li>
+                <li><strong>Phase Rotation Tester:</strong> For 3-phase systems</li>
+            </ul>
+        </div>
+        
+        <div class="accordion">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3>Power Tools</h3>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <ul>
+                    <li>Cordless drill/driver</li>
+                    <li>Hammer drill (for concrete)</li>
+                    <li>Reciprocating saw</li>
+                    <li>Conduit bender</li>
+                    <li>Knockout punch set</li>
+                    <li>Cable puller/fish tape</li>
+                </ul>
+                <div class="tip">Always inspect power tools before use. Check cords for damage.</div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>Tool Maintenance</h3>
+            <ul>
+                <li>Clean tools after each use</li>
+                <li>Inspect insulation on handles regularly</li>
+                <li>Keep cutting edges sharp</li>
+                <li>Store in dry location</li>
+                <li>Calibrate testing equipment annually</li>
+            </ul>
+        </div>
+        
+        <div class="accordion">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3>Tool Belt Organization</h3>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <p><strong>Right Side (dominant hand):</strong></p>
+                <ul>
+                    <li>Lineman's pliers (main pouch)</li>
+                    <li>Wire strippers</li>
+                    <li>Diagonal cutters</li>
+                    <li>Voltage tester (clip holder)</li>
+                </ul>
+                
+                <p><strong>Left Side:</strong></p>
+                <ul>
+                    <li>Screwdrivers (vertical holder)</li>
+                    <li>Knife/cable stripper</li>
+                    <li>Measuring tape</li>
+                    <li>Marker/pencil</li>
+                </ul>
+                
+                <p><strong>Back Pouches:</strong></p>
+                <ul>
+                    <li>Wire nuts and connectors</li>
+                    <li>Electrical tape</li>
+                    <li>Small hardware (screws, anchors)</li>
+                </ul>
+                
+                <div class="tip">Consistent organization = faster work!</div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>Must-Have Apps for Electricians</h3>
+            <ul>
+                <li><strong>Voltage Drop Calculator</strong> - Quick wire sizing</li>
+                <li><strong>Electrical Calculator</strong> - Ohm's law, power calcs</li>
+                <li><strong>Conduit Fill Calculator</strong> - NEC compliant</li>
+                <li><strong>Circuit Analyzer</strong> - Troubleshooting guide</li>
+                <li><strong>Wire Color Code</strong> - International standards</li>
+                <li><strong>PEC Reference</strong> - Code lookup</li>
+                <li><strong>Unit Converter</strong> - mm² to AWG, etc.</li>
+            </ul>
+        </div>
+        
+        <div class="accordion">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3>Building Your Tool Collection</h3>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <p><strong>Beginner Set (₱5,000-₱8,000):</strong></p>
+                <ul>
+                    <li>Basic hand tools (pliers, cutters, strippers)</li>
+                    <li>Screwdriver set</li>
+                    <li>Basic multimeter</li>
+                    <li>Voltage tester</li>
+                    <li>Measuring tape</li>
+                    <li>Tool bag</li>
+                </ul>
+                
+                <p><strong>Intermediate Set (₱15,000-₱25,000):</strong></p>
+                <ul>
+                    <li>All beginner tools</li>
+                    <li>Cordless drill/driver</li>
+                    <li>Clamp meter</li>
+                    <li>Fish tape</li>
+                    <li>Knockout set</li>
+                    <li>Wire puller</li>
+                    <li>Tool belt</li>
+                </ul>
+                
+                <p><strong>Professional Set (₱40,000+):</strong></p>
+                <ul>
+                    <li>All intermediate tools</li>
+                    <li>Megger (insulation tester)</li>
+                    <li>Thermal camera</li>
+                    <li>Cable locator</li>
+                    <li>Torque screwdriver</li>
+                    <li>Professional multimeter</li>
+                    <li>Power tools (hammer drill, reciprocating saw)</li>
+                    <li>Van organization system</li>
+                </ul>
+                
+                <div class="tip">Buy quality tools - they're an investment that pays back!</div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="pec" class="content">
+        <div class="card">
+            <h3>Philippine Electrical Code (PEC)</h3>
+            <p>The PEC is based on the US National Electrical Code (NEC) and is the standard for electrical installations in the Philippines.</p>
+        </div>
+        
+        <div class="accordion">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3>Key PEC Requirements</h3>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <ul>
+                    <li><strong>Article 210:</strong> Branch circuits - must have proper protection</li>
+                    <li><strong>Article 220:</strong> Load calculations for services</li>
+                    <li><strong>Article 250:</strong> Grounding and bonding requirements</li>
+                    <li><strong>Article 300:</strong> General wiring methods</li>
+                    <li><strong>Article 310:</strong> Conductor ampacity ratings</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>Permits & Inspections</h3>
+            <p><strong>Required for:</strong></p>
+            <ul>
+                <li>New installations</li>
+                <li>Major renovations</li>
+                <li>Service upgrades</li>
+                <li>Commercial/industrial work</li>
+            </ul>
+            <p><strong>Process:</strong> Apply at local building office → Get permit → Install → Schedule inspection → Get certificate</p>
+        </div>
+        
+        <div class="card">
+            <h3>Licensed Electrician Requirements</h3>
+            <p><strong>Registered Electrical Engineer (REE):</strong> Design & supervise major projects</p>
+            <p><strong>Registered Master Electrician (RME):</strong> Install & maintain electrical systems</p>
+            <div class="tip">Only licensed electricians can sign electrical plans and permits</div>
+        </div>
+        
+        <div class="warning">
+            <strong>⚠️ Code Violations Can Result In:</strong><br>
+            • Fire hazards<br>
+            • Electric shock<br>
+            • Property damage<br>
+            • Legal liability<br>
+            • Insurance claim denial
+        </div>
+        
+        <div class="card">
+            <h3>Common Code Violations</h3>
+            <ul>
+                <li>❌ Undersized wires for load</li>
+                <li>❌ No grounding system</li>
+                <li>❌ Exposed live parts</li>
+                <li>❌ Wrong wire in wet locations</li>
+                <li>❌ Improper junction box installation</li>
+                <li>❌ Missing GFCI in bathrooms/kitchens</li>
+                <li>❌ Overloaded circuits</li>
+            </ul>
+        </div>
+    </div>
+    
+    <footer>
+        © 2025 Filipino Electrician Guide | For Educational Purposes | Always Follow PEC Standards
+    </footer>
+    
+    <div id="tips" class="content">
+        <div class="card">
+            <h3>Pro Tips for Wire Installation</h3>
+            <ul>
+                <li>✓ Always leave 150-200mm extra wire in boxes for future repairs</li>
+                <li>✓ Strip wire insulation exactly 10-12mm - not more, not less</li>
+                <li>✓ Twist stranded wires clockwise before inserting into terminals</li>
+                <li>✓ Use red wire for switched hot in 3-way switch circuits</li>
+                <li>✓ Label all wires at both ends using tape or markers</li>
+                <li>✓ Pull wire with talcum powder or wire lube in long conduit runs</li>
+                <li>✓ Never exceed 360° total bends in conduit run</li>
+            </ul>
+        </div>
+        
+        <div class="accordion">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3>Money-Saving Tips</h3>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <ul>
+                    <li>Buy wire in 100m rolls vs per meter - up to 30% savings</li>
+                    <li>Use THHN/THWN wire inside conduit - cheaper than NMW cable</li>
+                    <li>Install LED bulbs - uses 80% less energy than incandescent</li>
+                    <li>Group circuits by location to minimize wire length</li>
+                    <li>Use PVC conduit instead of metal where code allows</li>
+                    <li>Plan panel location centrally to reduce wire runs</li>
+                    <li>Install energy-efficient appliances with inverter technology</li>
+                </ul>
+                <div class="tip">Proper planning saves 20-40% on materials!</div>
+            </div>
+        </div>
+        
+        <div class="accordion">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3>Wire Pulling Techniques</h3>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <p><strong>For Short Runs (under 10m):</strong></p>
+                <ul>
+                    <li>Use fish tape to pull wire through</li>
+                    <li>Tape wire ends smoothly to fish tape</li>
+                    <li>Have helper feed wire to prevent kinking</li>
+                </ul>
+                <p><strong>For Long Runs (over 10m):</strong></p>
+                <ul>
+                    <li>Apply talcum powder or wire pulling compound</li>
+                    <li>Pull multiple wires together (tape as single bundle)</li>
+                    <li>Install pull boxes every 30m for very long runs</li>
+                    <li>Pull with steady, even pressure - don't jerk</li>
+                </ul>
+                <p><strong>Tricks:</strong></p>
+                <ul>
+                    <li>Blow baby powder through conduit with vacuum cleaner</li>
+                    <li>Use dish soap as emergency wire lube</li>
+                    <li>Tie strong nylon string to fish tape as backup</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>Conduit Bending Tips</h3>
+            <ul>
+                <li>Mark conduit clearly before bending</li>
+                <li>Use proper bender for conduit size</li>
+                <li>90° bends: Allow 5x conduit diameter for bend radius</li>
+                <li>Offset bends: 30° is standard for wall offsets</li>
+                <li>Support conduit every 1.5m for horizontal runs</li>
+                <li>Deburr all cut ends before pulling wire</li>
+            </ul>
+            <div class="tip">Practice bends on scrap conduit first!</div>
+        </div>
+        
+        <div class="accordion">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3>Panel Organization Best Practices</h3>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <ul>
+                    <li>✓ Label each breaker clearly with location and load</li>
+                    <li>✓ Keep directory updated inside panel door</li>
+                    <li>✓ Balance loads across both sides of panel</li>
+                    <li>✓ Group related circuits together</li>
+                    <li>✓ Put high-use circuits on top for easy access</li>
+                    <li>✓ Leave 20% spare capacity for future additions</li>
+                    <li>✓ Bundle neutral wires neatly with zip ties</li>
+                    <li>✓ Keep ground wires on outside for easy tracing</li>
+                </ul>
+                <div class="tip">Good panel organization = easier troubleshooting later!</div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>Junction Box Installation Tips</h3>
+            <ul>
+                <li>Use box size appropriate for number of wires (max 60% fill)</li>
+                <li>Install boxes where accessible (never bury in walls)</li>
+                <li>Mount securely to studs or ceiling joists</li>
+                <li>Use proper connectors (compression type recommended)</li>
+                <li>Wrap wire nuts with electrical tape for extra security</li>
+                <li>Keep hot, neutral, and ground wires separated</li>
+                <li>Install cover plates on all boxes</li>
+            </ul>
+        </div>
+        
+        <div class="accordion">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3>Quick Calculation Shortcuts</h3>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <p><strong>Watts to Amps (230V):</strong> Divide watts by 230</p>
+                <p>Example: 1,500W ÷ 230 = 6.5A</p>
+                
+                <p><strong>Amps to kW (230V):</strong> Multiply amps by 0.23</p>
+                <p>Example: 20A × 0.23 = 4.6kW</p>
+                
+                <p><strong>HP to Watts:</strong> Multiply HP by 746</p>
+                <p>Example: 2HP × 746 = 1,492W</p>
+                
+                <p><strong>Wire Size Quick Guide:</strong></p>
+                <p>• 15A or less → 2.0mm²</p>
+                <p>• 20A → 3.5mm²</p>
+                <p>• 30A → 5.5mm²</p>
+                <p>• 40A → 8.0mm²</p>
+                
+                <div class="tip">Save these in your phone calculator for quick reference!</div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>Common Filipino Installation Practices</h3>
+            <ul>
+                <li>Use surface-mounted conduit for concrete/hollow block walls</li>
+                <li>Install outlets every 3-4 meters in living spaces</li>
+                <li>Dedicated 20A circuits for each major appliance</li>
+                <li>Use GFCI outlets in bathrooms and near water sources</li>
+                <li>Install utility boxes flush with wall finish</li>
+                <li>Use weatherproof boxes for outdoor installations</li>
+                <li>Ground all metal boxes and conduits</li>
+            </ul>
+        </div>
+        
+        <div class="accordion">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3>Preventing Common Mistakes</h3>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <p><strong>❌ NEVER:</strong></p>
+                <ul>
+                    <li>Connect aluminum wire directly to copper (use anti-oxidant compound)</li>
+                    <li>Over-tighten terminal screws (can break wire)</li>
+                    <li>Under-tighten connections (causes arcing and heat)</li>
+                    <li>Use undersized wire for the load</li>
+                    <li>Mix wire gauges on same circuit</li>
+                    <li>Leave wire exposed outside boxes/conduit</li>
+                    <li>Forget to install proper grounding</li>
+                    <li>Overload circuits with multiple appliances</li>
+                </ul>
+                <div class="warning">These mistakes cause 80% of electrical fires!</div>
+            </div>
+        </div>
+        
+        <div class="accordion">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3>Material Estimation Guide</h3>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <p><strong>For typical 2-bedroom house (60m²):</strong></p>
+                <table>
+                    <tr><th>Material</th><th>Quantity</th><th>Notes</th></tr>
+                    <tr><td>2.0mm² wire</td><td>100-150m</td><td>Lighting</td></tr>
+                    <tr><td>3.5mm² wire</td><td>150-200m</td><td>Outlets</td></tr>
+                    <tr><td>5.5mm² wire</td><td>50-80m</td><td>Aircon</td></tr>
+                    <tr><td>15A breaker</td><td>4-6 pcs</td><td>Lights</td></tr>
+                    <tr><td>20A breaker</td><td>6-8 pcs</td><td>Outlets</td></tr>
+                    <tr><td>30A breaker</td><td>2-3 pcs</td><td>Aircon</td></tr>
+                    <tr><td>Utility box</td><td>20-30 pcs</td><td>All outlets</td></tr>
+                    <tr><td>20mm conduit</td><td>80-120m</td><td>Main runs</td></tr>
+                    <tr><td>16mm conduit</td><td>40-60m</td><td>Branches</td></tr>
+                </table>
+                <div class="tip">Add 10% extra for waste and future repairs</div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>Outlet Placement Strategy</h3>
+            <p><strong>Living Room:</strong></p>
+            <ul>
+                <li>1 outlet every 3.5m along walls</li>
+                <li>2 outlets behind TV area</li>
+                <li>1 outlet for each corner</li>
+            </ul>
+            <p><strong>Bedroom:</strong></p>
+            <ul>
+                <li>2 outlets beside bed (each side)</li>
+                <li>1 outlet near door for vacuum</li>
+                <li>1 dedicated outlet for aircon</li>
+            </ul>
+            <p><strong>Kitchen:</strong></p>
+            <ul>
+                <li>1 outlet every 1m above counter</li>
+                <li>Dedicated outlets for ref, microwave, rice cooker</li>
+                <li>GFCI outlet near sink</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div id="troubleshoot" class="content">
+        <div class="accordion">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3>Troubleshooting: Circuit Breaker Keeps Tripping</h3>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <p><strong>Step 1:</strong> Turn off all devices on the circuit</p>
+                <p><strong>Step 2:</strong> Reset breaker - if it trips immediately → short circuit</p>
+                <p><strong>Step 3:</strong> If breaker holds, turn on devices one by one</p>
+                <p><strong>Step 4:</strong> When breaker trips, last device is the problem</p>
+                <p><strong>Common Causes:</strong></p>
+                <ul>
+                    <li>Overloaded circuit (too many devices)</li>
+                    <li>Short circuit in wiring or device</li>
+                    <li>Damaged appliance cord</li>
+                    <li>Water in outlet or junction box</li>
+                    <li>Loose wire connection causing arc</li>
+                    <li>Faulty breaker itself</li>
+                </ul>
+                <div class="tip">If breaker feels hot, replace it immediately!</div>
+            </div>
+        </div>
+        
+        <div class="accordion">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3>Troubleshooting: Outlet Not Working</h3>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <p><strong>Step 1:</strong> Check if breaker is ON</p>
+                <p><strong>Step 2:</strong> Test other outlets on same circuit</p>
+                <p><strong>Step 3:</strong> If others work, problem is in that outlet</p>
+                <p><strong>Step 4:</strong> Turn off breaker and remove outlet cover</p>
+                <p><strong>Step 5:</strong> Check for loose wire connections</p>
+                <p><strong>Step 6:</strong> Look for burned or corroded terminals</p>
+                <p><strong>Step 7:</strong> Test voltage at wire terminals with meter</p>
+                <p><strong>Solutions:</strong></p>
+                <ul>
+                    <li>Tighten loose connections</li>
+                    <li>Replace damaged outlet</li>
+                    <li>Check for tripped GFCI upstream</li>
+                    <li>Verify wire not broken in box</li>
+                </ul>
+                <div class="warning">Always turn off power before opening outlet!</div>
+            </div>
+        </div>
+        
+        <div class="accordion">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3>Troubleshooting: Lights Flickering</h3>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <p><strong>Possible Causes & Solutions:</strong></p>
+                <p><strong>1. Loose Bulb:</strong> Tighten bulb in socket</p>
+                <p><strong>2. Loose Wire Connections:</strong></p>
+                <ul>
+                    <li>Check connections at light fixture</li>
+                    <li>Check connections at switch</li>
+                    <li>Check connections in panel</li>
+                    <li>Tighten all loose connections</li>
+                </ul>
+                <p><strong>3. Bad Switch:</strong> Replace switch</p>
+                <p><strong>4. Overloaded Circuit:</strong></p>
+                <ul>
+                    <li>Check if flicker happens when large appliance starts</li>
+                    <li>Separate heavy loads to different circuits</li>
+                </ul>
+                <p><strong>5. Voltage Drop (Long Wire Run):</strong></p>
+                <ul>
+                    <li>Calculate voltage drop</li>
+                    <li>Use larger wire gauge if needed</li>
+                </ul>
+                <p><strong>6. Utility Company Issue:</strong></p>
+                <ul>
+                    <li>Check with neighbors if they have same problem</li>
+                    <li>Contact MERALCO/local utility</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="accordion">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3>Troubleshooting: High Electric Bill</h3>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <p><strong>Investigation Steps:</strong></p>
+                <p><strong>Step 1:</strong> Turn off all appliances and lights</p>
+                <p><strong>Step 2:</strong> Check if meter is still spinning</p>
+                <p><strong>Step 3:</strong> If yes, you have phantom load or leak</p>
+                <p><strong>Step 4:</strong> Turn off breakers one by one to isolate problem circuit</p>
+                <p><strong>Common Causes:</strong></p>
+                <ul>
+                    <li>Old aircon units (low efficiency)</li>
+                    <li>Faulty water heater (stays on continuously)</li>
+                    <li>Refrigerator with bad seal or compressor</li>
+                    <li>Many devices in standby mode</li>
+                    <li>Current leakage to ground (wet areas)</li>
+                    <li>Meter tampering by others</li>
+                    <li>Incorrect meter reading</li>
+                </ul>
+                <p><strong>Solutions:</strong></p>
+                <ul>
+                    <li>Replace old appliances with inverter models</li>
+                    <li>Fix current leaks (check with clamp meter)</li>
+                    <li>Unplug unused appliances</li>
+                    <li>Use timers for water heaters</li>
+                    <li>Check for unauthorized connections</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="accordion">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3>Troubleshooting: Aircon Not Cooling</h3>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <p><strong>Electrical Checks:</strong></p>
+                <p><strong>Step 1:</strong> Verify proper voltage (should be 220-240V)</p>
+                <p><strong>Step 2:</strong> Check if compressor is running</p>
+                <p><strong>Step 3:</strong> Listen for clicking sound (compressor trying to start)</p>
+                <p><strong>Step 4:</strong> Measure current draw with clamp meter</p>
+                <p><strong>Common Issues:</strong></p>
+                <ul>
+                    <li><strong>Low voltage:</strong> Wire too small or long run → use larger wire</li>
+                    <li><strong>Compressor not starting:</strong> Bad capacitor → replace capacitor</li>
+                    <li><strong>Trips breaker:</strong> Compressor short circuit → call technician</li>
+                    <li><strong>High current:</strong> Dirty filter or low freon → maintenance needed</li>
+                    <li><strong>No power:</strong> Check breaker, outlet, and plug</li>
+                </ul>
+                <div class="tip">Check simple things first: filter, breaker, plug before calling tech!</div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>Using a Multimeter - Basic Tests</h3>
+            <p><strong>Testing Voltage:</strong></p>
+            <p>1. Set meter to VAC (alternating current voltage)</p>
+            <p>2. Place probes in outlet slots</p>
+            <p>3. Should read 220-240V</p>
+            
+            <p><strong>Testing Continuity:</strong></p>
+            <p>1. Turn off power!</p>
+            <p>2. Set meter to continuity (sound icon)</p>
+            <p>3. Touch probes to both ends of wire</p>
+            <p>4. Beep means continuous path</p>
+            
+            <p><strong>Testing Ground:</strong></p>
+            <p>1. Set to VAC</p>
+            <p>2. Probe between hot and ground</p>
+            <p>3. Should read 220-240V</p>
+            <p>4. Probe between neutral and ground</p>
+            <p>5. Should read 0-5V</p>
+        </div>
+        
+        <div class="accordion">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3>Troubleshooting: Finding Short Circuit</h3>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <p><strong>Method 1: Isolation</strong></p>
+                <p>1. Turn off main breaker</p>
+                <p>2. Disconnect all loads from problem circuit</p>
+                <p>3. Turn on breaker - if trips, short is in wiring</p>
+                <p>4. If holds, reconnect loads one by one</p>
+                <p>5. When it trips, last load is the problem</p>
+                
+                <p><strong>Method 2: Visual Inspection</strong></p>
+                <p>1. Look for burn marks on outlets/switches</p>
+                <p>2. Check for damaged wire insulation</p>
+                <p>3. Inspect junction boxes for exposed copper</p>
+                <p>4. Look for water damage or moisture</p>
+                
+                <p><strong>Method 3: Megger Test</strong></p>
+                <p>1. Disconnect circuit from panel</p>
+                <p>2. Test insulation resistance (should be >1MΩ)</p>
+                <p>3. Low reading indicates insulation breakdown</p>
+                
+                <div class="warning">Short circuits can cause fires - fix immediately!</div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>Emergency Quick Fixes (Temporary Only!)</h3>
+            <p><strong>Loose Outlet:</strong> Wrap terminals with electrical tape until proper repair</p>
+            <p><strong>Tripping Breaker:</strong> Reduce load by unplugging appliances</p>
+            <p><strong>Flickering Light:</strong> Tighten bulb, if persists avoid using until fixed</p>
+            <p><strong>Wet Outlet:</strong> Turn off breaker immediately, dry completely before use</p>
+            <div class="warning">These are TEMPORARY only - proper repair needed ASAP!</div>
+        </div>
+    </div>
+    
+    <footer>
+        © 2025 Filipino Electrician Guide | For Educational Purposes | Always Follow PEC Standards
+    </footer>
+    
+    <script>
+        function showTab(tabName) {
+            const contents = document.querySelectorAll('.content');
+            const tabs = document.querySelectorAll('.tab');
+            
+            contents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            const targetContent = document.getElementById(tabName);
+            if (targetContent) {
+                targetContent.classList.add('active');
+            }
+            
+            event.target.classList.add('active');
+            
+            window.scrollTo(0, 0);
+        }
+        
+        function toggleAccordion(header) {
+            const content = header.nextElementSibling;
+            const allHeaders = document.querySelectorAll('.accordion-header');
+            const allContents = document.querySelectorAll('.accordion-content');
+            
+            allHeaders.forEach(h => {
+                if (h !== header) {
+                    h.classList.remove('active');
+                }
+            });
+            
+            allContents.forEach(c => {
+                if (c !== content) {
+                    c.classList.remove('active');
+                }
+            });
+            
+            header.classList.toggle('active');
+            content.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
